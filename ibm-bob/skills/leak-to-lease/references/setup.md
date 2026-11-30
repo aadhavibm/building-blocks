@@ -16,7 +16,7 @@ Review the external repository's terms and README before installing. Its
 viewing-only terms are not replaced by the collection's license.
 
 The pinned backend revision for this draft is
-`b3fc0e294d032820c6551aa01686c93d9f1e78ed`. The repository is public; do not
+`3a4302e60142a0e053329db34a3057d0e37b7674`. The repository is public; do not
 substitute another project or revision if its URL is unavailable.
 
 After operator approval, use a new checkout:
@@ -24,7 +24,7 @@ After operator approval, use a new checkout:
 ```bash
 git clone https://github.com/aadhavibm/leak-to-lease.git
 cd leak-to-lease
-git checkout --detach b3fc0e294d032820c6551aa01686c93d9f1e78ed
+git checkout --detach 3a4302e60142a0e053329db34a3057d0e37b7674
 python3 -m venv lease-mcp/.venv
 lease-mcp/.venv/bin/python -m pip install -e ./lease-mcp
 ```
@@ -41,6 +41,25 @@ Use appropriate TLS verification and scoped permissions. Configure
 `LEASE_MCP_SOURCE_ROOT` for the explicitly approved source checkout.
 The backend validates authentication using `auth/token/lookup-self`; its token
 must permit that read as well as the approved operational endpoints.
+
+The operator must configure exact credential destinations in the backend's
+private environment before using `configure_mysql_connection` or `prove_dead`:
+
+```dotenv
+LEASE_MCP_MYSQL_APPROVED_CONNECTION_URLS=["{{username}}:{{password}}@tcp(mysql:3306)/petclinic"]
+LEASE_MCP_MYSQL_APPROVED_PROOF_ENDPOINTS=[{"host":"127.0.0.1","port":3307}]
+```
+
+These addresses are only the approved disposable replay example. Review the
+actual Vault-plugin route and host-side proof route for other infrastructure.
+There are no implicit approvals or wildcard destinations, in either profile.
+Missing/malformed configuration, another hostname/port, or changed template
+options fail before Vault access or credential retrieval. Do not weaken the
+list to satisfy an untrusted finding or tool request.
+
+TLS remains required by the strict backend profile. The Python proof verifies
+the approved proof host/IP against its certificate SAN; the separate
+`LEASE_MCP_MYSQL_SERVER_NAME` setting applies to Vault's plugin only.
 
 The backend reads its private environment; Bob does not necessarily forward
 every parent variable to an MCP child. Reconnect MCP after configuration changes.
