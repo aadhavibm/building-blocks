@@ -16,7 +16,7 @@ Review the external repository's terms and README before installing. Its
 viewing-only terms are not replaced by the collection's license.
 
 The pinned backend revision for this draft is
-`3a4302e60142a0e053329db34a3057d0e37b7674`. The repository is public; do not
+`534ce888417b1295deeb3cdf12f3679feccfc382`. The repository is public; do not
 substitute another project or revision if its URL is unavailable.
 
 After operator approval, use a new checkout:
@@ -24,7 +24,7 @@ After operator approval, use a new checkout:
 ```bash
 git clone https://github.com/aadhavibm/leak-to-lease.git
 cd leak-to-lease
-git checkout --detach 3a4302e60142a0e053329db34a3057d0e37b7674
+git checkout --detach 534ce888417b1295deeb3cdf12f3679feccfc382
 python3 -m venv lease-mcp/.venv
 lease-mcp/.venv/bin/python -m pip install -e ./lease-mcp
 ```

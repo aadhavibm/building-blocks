@@ -8,7 +8,7 @@ description: >-
   Requires a configured lease-mcp backend and explicit operator approval.
 metadata:
   author: "Aadhav Manimurugan (https://github.com/aadhavibm)"
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 # Leak to Lease
