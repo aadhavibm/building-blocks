@@ -16,7 +16,7 @@ Review the external repository's terms and README before installing. Its
 viewing-only terms are not replaced by the collection's license.
 
 The pinned backend revision for this draft is
-`534ce888417b1295deeb3cdf12f3679feccfc382`. The repository is public; do not
+`72ddb2dd5860cd94b0c15846b53793934f9b9bba`. The repository is public; do not
 substitute another project or revision if its URL is unavailable.
 
 After operator approval, use a new checkout:
@@ -24,7 +24,7 @@ After operator approval, use a new checkout:
 ```bash
 git clone https://github.com/aadhavibm/leak-to-lease.git
 cd leak-to-lease
-git checkout --detach 534ce888417b1295deeb3cdf12f3679feccfc382
+git checkout --detach 72ddb2dd5860cd94b0c15846b53793934f9b9bba
 python3 -m venv lease-mcp/.venv
 lease-mcp/.venv/bin/python -m pip install -e ./lease-mcp
 ```
@@ -32,6 +32,13 @@ lease-mcp/.venv/bin/python -m pip install -e ./lease-mcp
 Use a new checkout rather than changing an existing working repository. The
 backend's build, tests, wheel import and complete replay have separate
 verification evidence in its README.
+
+This pin passed 388 offline Python tests, 108 Java tests/full reactor verification,
+five Node timezone cases, all three separately executed disposable live tests,
+and the six-service application replay. These backend checks are not a claim of
+complete Bob orchestration; verify that separately against this exact pin.
+Quoted Docker argument scanning/quarantine share literal decoding. Vets caching
+is enabled outside tests without implicitly activating production TLS/auth.
 
 ## Private authentication and MCP attachment
 
@@ -101,6 +108,9 @@ Do not run it against an existing application, database or Vault.
 
 - Missing tools or authentication are blockers; do not claim simulated success.
 - A local-parser check is not a Vault Radar check. HCP authentication is separate.
+- The backend Radar gate always skips activeness and reports that behavior.
+  Detection alone is not credential-validity proof; active scanner probes need
+  separate operator approval outside the gate.
 - A MySQL 1045 rejection is different from network failure.
 - A successful backend replay is not proof that Bob invoked the workflow.
 - Timed lease/outage tests require an awake host.

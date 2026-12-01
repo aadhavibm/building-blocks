@@ -8,7 +8,7 @@ description: >-
   Requires a configured lease-mcp backend and explicit operator approval.
 metadata:
   author: "Aadhav Manimurugan (https://github.com/aadhavibm)"
-  version: "0.1.2"
+  version: "0.1.3"
 ---
 
 # Leak to Lease
@@ -71,6 +71,11 @@ Use the approved scanner on the approved scope, with matched values suppressed.
 Record the scanner's actual identity and exit result. The backend gate uses
 `0` for no findings, `1` for findings, and `2` for scan/configuration errors.
 Configured Radar must not silently fall back to the local parser.
+
+The pinned backend gate always uses Radar's `--skip-activeness` and reports
+`Activeness: skipped`. Detection does not establish whether a credential works.
+Any active scanner probe needs separate operator approval outside that gate;
+do not enable one implicitly. Use the approved MySQL baseline/proof below.
 
 A local-parser result is not a Vault Radar result. The bundled replay retains
 intentional fake values in its tracked starting sources; agree on the private
