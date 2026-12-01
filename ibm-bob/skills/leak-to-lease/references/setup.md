@@ -16,7 +16,7 @@ Review the external repository's terms and README before installing. Its
 viewing-only terms are not replaced by the collection's license.
 
 The pinned backend revision for this draft is
-`72ddb2dd5860cd94b0c15846b53793934f9b9bba`. The repository is public; do not
+`757bca1c5b65e9dbd8bc72295d62d61f1b8fbc45`. The repository is public; do not
 substitute another project or revision if its URL is unavailable.
 
 After operator approval, use a new checkout:
@@ -24,7 +24,7 @@ After operator approval, use a new checkout:
 ```bash
 git clone https://github.com/aadhavibm/leak-to-lease.git
 cd leak-to-lease
-git checkout --detach 72ddb2dd5860cd94b0c15846b53793934f9b9bba
+git checkout --detach 757bca1c5b65e9dbd8bc72295d62d61f1b8fbc45
 python3 -m venv lease-mcp/.venv
 lease-mcp/.venv/bin/python -m pip install -e ./lease-mcp
 ```
@@ -33,10 +33,13 @@ Use a new checkout rather than changing an existing working repository. The
 backend's build, tests, wheel import and complete replay have separate
 verification evidence in its README.
 
-This pin passed 388 offline Python tests, 108 Java tests/full reactor verification,
-five Node timezone cases, all three separately executed disposable live tests,
-and the six-service application replay. These backend checks are not a claim of
-complete Bob orchestration; verify that separately against this exact pin.
+This pin passed 405 offline Python tests (three opt-in live tests skipped),
+108 Java tests/full reactor verification, five Node timezone cases, and all
+three separately executed disposable live tests. TLS/AppRole acceptance used
+45-second maximum leases and 105 seconds of traffic: 196 operations per service,
+three users per pool, zero normal-rollover failures, and recovery without restart
+after a 25-second Vault outage. These backend checks are not a claim of complete
+Bob orchestration; verify that separately against this exact pin.
 Quoted Docker argument scanning/quarantine share literal decoding. Vets caching
 is enabled outside tests without implicitly activating production TLS/auth.
 
